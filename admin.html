@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Courtside Kicks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+<!-- ============ SCREEN 1: LOG IN / CREATE ACCOUNT ============ -->
+<main id="login-screen" class="center" hidden>
+  <form class="panel-card" id="login-form">
+    <img class="a-logo" src="assets/logo.jpg" alt="Courtside Kicks" width="84" height="84">
+    <h1 id="login-title">Log in</h1>
+    <p class="muted">For the store owner only.</p>
+    <label>Email <input id="email" type="email" autocomplete="email" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" minlength="10" required></label>
+    <label class="check"><input type="checkbox" data-show-pw="password"> Show password</label>
+    <button class="btn btn-hot wide" id="login-btn">Log in</button>
+    <p class="login-msg" id="login-msg" aria-live="polite"></p>
+    <button type="button" class="link" id="forgot">Forgot password?</button>
+    <button type="button" class="link" id="toggle-mode">First time? Create your account</button>
+  </form>
+</main>
+
+<!-- ============ SCREEN 1b: SET A NEW PASSWORD (from the reset email) ============ -->
+<main id="reset-screen" class="center" hidden>
+  <form class="panel-card" id="reset-form">
+    <img class="a-logo" src="assets/logo.jpg" alt="Courtside Kicks" width="84" height="84">
+    <h1>Set a new password</h1>
+    <label>New password <input id="reset-pw" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label>Type it again <input id="reset-pw2" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label class="check"><input type="checkbox" data-show-pw="reset-pw reset-pw2"> Show password</label>
+    <p class="muted pw-rule">At least 10 characters. A short sentence is easy to remember and hard to guess.</p>
+    <button class="btn btn-hot wide" id="reset-btn">Save new password</button>
+    <p class="login-msg" id="reset-msg" aria-live="polite"></p>
+  </form>
+</main>
+
+<!-- ============ SCREEN 2: WAITING FOR APPROVAL ============ -->
+<main id="wait-screen" class="center" hidden>
+  <div class="panel-card">
+    <p class="logo">Courtside Kicks</p>
+    <h1>Almost there</h1>
+    <p>You're logged in as <strong id="wait-email"></strong>, but this account isn't approved to edit the store yet.</p>
+    <p class="muted">Send this code to the person who set up the website so they can approve you:</p>
+    <code id="wait-id"></code>
+    <button type="button" class="btn btn-line wide" data-logout>Log out</button>
+  </div>
+</main>
+
+<!-- ============ SCREEN 3: THE ADMIN ============ -->
+<div id="app-screen" hidden>
+  <header class="a-top">
+    <p class="logo">Courtside Kicks</p>
+    <div class="a-top-r">
+      <a href="index.html" target="_blank" rel="noopener">View shop ↗</a>
+      <button type="button" class="link" data-logout>Log out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab" role="tab" aria-selected="true"  data-panel="p-shoes">Shoes</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-panel="p-proof">Legit check</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-panel="p-customer">Customers</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-panel="p-store">Store info</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-panel="p-account">My account</button>
+  </nav>
+
+  <!-- Shoes -->
+  <section class="panel a-wrap" id="p-shoes">
+    <div class="a-head">
+      <div><h2>Shoes</h2><p class="muted" id="shoe-count"></p></div>
+      <button type="button" class="btn btn-hot" id="add-shoe">+ Add shoe</button>
+    </div>
+    <input type="search" id="search" placeholder="Search shoes…" aria-label="Search shoes">
+    <div class="ex-bar" id="ex-bar" hidden>
+      <p><strong>These are example shoes</strong> so you can see how the shop looks. Delete them anytime.</p>
+      <button type="button" class="btn btn-line" id="ex-delete">Delete all examples</button>
+    </div>
+    <div class="rows" id="shoe-list"></div>
+  </section>
+
+  <!-- Legit check photos -->
+  <section class="panel a-wrap" id="p-proof" hidden>
+    <div class="a-head"><div><h2>Legit check photos</h2><p class="muted">DTI, BIR, Meta Verified, your store. Blur the TIN and home address first.</p></div></div>
+    <div class="drop big" id="proof-drop" role="button" tabindex="0">
+      <strong>Drag photos here</strong><span>or tap to choose from your phone</span>
+      <input type="file" accept="image/*" multiple hidden>
+    </div>
+    <div class="g-grid" id="proof-list"></div>
+  </section>
+
+  <!-- Customer photos -->
+  <section class="panel a-wrap" id="p-customer" hidden>
+    <div class="a-head"><div><h2>Customer photos</h2><p class="muted">Claimed orders and feedback. Ask the customer before posting.</p></div></div>
+    <div class="drop big" id="customer-drop" role="button" tabindex="0">
+      <strong>Drag photos here</strong><span>or tap to choose from your phone</span>
+      <input type="file" accept="image/*" multiple hidden>
+    </div>
+    <div class="g-grid" id="customer-list"></div>
+  </section>
+
+  <!-- My account -->
+  <section class="panel a-wrap" id="p-account" hidden>
+    <div class="a-head"><div><h2>My account</h2><p class="muted">Logged in as <strong id="acc-email"></strong></p></div></div>
+    <form id="pw-form" class="st-form">
+      <p class="lbl">Change my password <span class="lbl-note">Only changes YOUR password. Other admins keep theirs.</span></p>
+      <label>Current password <input id="pw-old" type="password" autocomplete="current-password" required></label>
+      <label>New password <input id="pw-new" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Type the new password again <input id="pw-new2" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label class="check"><input type="checkbox" data-show-pw="pw-old pw-new pw-new2"> Show passwords</label>
+      <p class="muted pw-rule">At least 10 characters. A short sentence is easy to remember and hard to guess. Don't reuse your Facebook or email password.</p>
+      <button class="btn btn-hot wide" id="pw-btn">Change password</button>
+    </form>
+    <div class="st-form acc-safety">
+      <p class="lbl">Lost your phone or think someone knows your password?</p>
+      <button type="button" class="btn btn-line" id="logout-all">Log out on all devices</button>
+    </div>
+  </section>
+
+  <!-- Store info -->
+  <section class="panel a-wrap" id="p-store" hidden>
+    <div class="a-head"><div><h2>Store info</h2><p class="muted">The words and photo at the top of the shop, and your contact details.</p></div></div>
+    <form id="st-form" class="st-form">
+      <p class="lbl">Top photo <span class="lbl-note">Shown beside the headline. You can remove it.</span></p>
+      <div class="st-photo">
+        <div class="drop" id="st-drop" role="button" tabindex="0" aria-label="Change the top photo">
+          <img id="st-img" alt=""><span id="st-none">No photo. Tap or drop one here.</span>
+          <input type="file" accept="image/*" hidden>
+        </div>
+        <button type="button" class="link danger" id="st-remove">Remove photo</button>
+      </div>
+      <label>Headline <textarea id="st-headline" rows="2" maxlength="60"></textarea></label>
+      <label>Text under the headline <textarea id="st-subtext" rows="3" maxlength="200"></textarea></label>
+      <p class="lbl">Stickers under the headline <span class="lbl-note">Up to 6. Update "74K followers" here when it grows.</span></p>
+      <div id="st-badges" class="st-faq"></div>
+      <button type="button" class="btn btn-line" id="st-add-badge">+ Add sticker</button>
+
+      <label>Phone <input id="st-phone" inputmode="tel" maxlength="20" placeholder="0915 452 3418"></label>
+      <label>Location <input id="st-where" maxlength="60"></label>
+      <label>Payment <textarea id="st-payment" rows="2" maxlength="200"></textarea></label>
+      <label>Shipping <textarea id="st-shipping" rows="2" maxlength="200"></textarea></label>
+      <p class="lbl">Social media links <span class="lbl-note">Paste the full link. Leave empty to hide it on the shop.</span></p>
+      <div id="st-socials" class="st-socials"></div>
+
+      <p class="lbl">FAQ <span class="lbl-note">Questions buyers often ask.</span></p>
+      <div id="st-faq" class="st-faq"></div>
+      <button type="button" class="btn btn-line" id="st-add-faq">+ Add question</button>
+
+      <p class="lbl">Page sections <span class="lbl-note">Show or hide, rename, and use ↑ ↓ to change the order.</span></p>
+      <div id="st-sections" class="st-faq"></div>
+
+      <button class="btn btn-hot wide" id="st-save">Save store info</button>
+    </form>
+  </section>
+</div>
+
+<!-- ============ POPUP: add / edit shoe ============ -->
+<dialog class="editor" id="editor" aria-labelledby="ed-title">
+  <form id="ed-form" novalidate>
+    <div class="ed-head">
+      <h2 id="ed-title">Add shoe</h2>
+      <button type="button" class="x" id="ed-cancel" aria-label="Close">×</button>
+    </div>
+
+    <p class="lbl">Photos <span class="lbl-note">Up to 8: side, top, sole, back. The first one is the cover.</span></p>
+    <div class="ph-strip" id="ed-photos"></div>
+
+    <label>Shoe name <input id="ed-name" maxlength="120" placeholder="Way of Wade 808 6 Ultra V2 · Black" required></label>
+    <div class="two">
+      <div><label>Brand <input id="ed-brand" maxlength="40" placeholder="Type or tap one below"></label>
+        <div class="chips" id="brand-chips" data-for="ed-brand" aria-label="Pick a brand"></div></div>
+      <div><label>Label on the photo <input id="ed-tag" maxlength="24" placeholder="None"></label>
+        <div class="chips" id="tag-chips" data-for="ed-tag" aria-label="Pick a label"></div></div>
+    </div>
+    <div class="two">
+      <label>Price (₱) <input id="ed-price" type="number" inputmode="numeric" min="0" step="1" placeholder="6500"></label>
+      <label>Sale price (₱) <input id="ed-sale" type="number" inputmode="numeric" min="0" step="1" placeholder="Leave empty if no sale"></label>
+    </div>
+    <label>Availability
+      <select id="ed-status">
+        <option value="available">In stock</option>
+        <option value="pre-order">Pre-order (customers reserve)</option>
+        <option value="sold out">Sold out</option>
+      </select>
+    </label>
+    <label>Short note (optional) <input id="ed-note" maxlength="120" placeholder="Arrives in about 2 weeks"></label>
+
+    <p class="lbl">Sizes and pairs <span class="lbl-note">Type any size: 8.5, 10, EU 42, 6Y (kids). For pre-order, the number is how many pairs you can get.</span></p>
+    <p class="muted chip-help">Tap a size to add 1 pair. Tap again for +1 more.</p>
+    <div class="chips sizes" id="size-chips" aria-label="Add a pair of this size"></div>
+    <div id="ed-sizes"></div>
+    <button type="button" class="btn btn-line" id="add-size">+ Other size (type it)</button>
+
+
+    <div class="ed-actions">
+      <button class="btn btn-hot wide" id="ed-save">Save</button>
+      <button type="button" class="link danger" id="ed-delete">Delete this shoe</button>
+    </div>
+  </form>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<!-- Locked to one exact version. "integrity" = fingerprint: the browser refuses the file if it was changed. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

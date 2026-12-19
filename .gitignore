@@ -1,0 +1,9 @@
+.vercel
+
+# Tito's Facebook posts, used only as design reference (not ours to publish)
+brand-ref/
+# Editor and system files
+.DS_Store
+Thumbs.db
+.vscode/
+.env*

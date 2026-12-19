@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courtside Kicks · Cabiao, Nueva Ecija</title>
+<meta name="claude:search" content="Courtside Kicks sneaker store page in the shop's own retro brand: cream background, brown script logo, orange flame accents, a tilted holographic-framed photo of colorful basketball shoes, shoebox-label product cards with size runs and pairs left, Messenger ordering, legit-check documents, pinned customer photos, FAQ.">
+<meta name="description" content="Authentic basketball shoes from Courtside Kicks, Cabiao, Nueva Ecija. Pick your shoe and size, then order on Messenger.">
+<meta name="theme-color" content="#3B230F">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="artifact-thumbnail" href="assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ DRAFT NOTICE (hidden when isDraft is false) ============ -->
+<p class="draft" id="draft">Draft for Tito's review. Shoes and prices are samples.</p>
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="Courtside Kicks, back to top">
+      <span class="brand-logo" data-logo></span>
+      <span class="brand-name">Courtside Kicks</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#shop">Shop</a>
+      <a href="#legit" data-nav="legit">Legit check</a>
+      <a href="#customers" data-nav="customers">Customers</a>
+      <a href="#how">How to order</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+    </nav>
+    <a class="btn btn-flame top-mm" id="top-mm" href="#" target="_blank" rel="noopener">Message us</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="hero-logo" data-logo></div>
+      <h1 id="hero-title">Walang peke.<br>Safe ka dito.</h1>
+      <p class="hero-sub" id="hero-sub">Authentic basketball shoes from Cabiao, Nueva Ecija. Pick your pair here, then order straight on Messenger.</p>
+      <div class="hero-cta">
+        <a class="btn btn-flame" href="#shop">See what's in stock</a>
+        <a class="btn btn-ghost" href="#legit">Why you can trust us</a>
+      </div>
+      <ul class="stickers" id="badges" aria-label="About the store"></ul>
+    </div>
+    <figure class="hero-photo" id="hero-photo">
+      <div class="holo"><img id="hero-img" src="assets/hero.jpg" alt="A fan of colorful basketball shoes laid out on white tiles" width="388" height="590"></div>
+      <figcaption>Fresh drops every week on our page</figcaption>
+    </figure>
+  </div>
+</section>
+
+<main>
+  <!-- ============ SHOP ============ -->
+  <section id="shop" class="wrap block">
+    <div class="block-head">
+      <h2 class="sec-title">Nasa stock ngayon</h2>
+      <p class="count" id="count"></p>
+    </div>
+    <p class="sec-text" hidden></p>
+    <div class="tools">
+      <div class="chips" id="brands" role="group" aria-label="Filter by brand"></div>
+      <div class="selects">
+        <label>Size <select id="size"><option value="">All sizes</option></select></label>
+        <label>Sort
+          <select id="sort">
+            <option value="new">Newest first</option>
+            <option value="low">Lowest price</option>
+            <option value="high">Highest price</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <button type="button" class="btn btn-ghost more" id="more-shoes" hidden></button>
+    <p class="empty" id="empty" hidden>Wala pang ganyang size or brand ngayon. Try another filter, or message us and we'll check for you.</p>
+  </section>
+
+  <!-- ============ LEGIT CHECK ============ -->
+  <section id="legit" class="dark">
+    <div class="wrap block">
+      <div class="legit-head">
+        <h2 class="sec-title">Registered, verified, and here to stay</h2>
+        <p class="sec-text">Courtside Kicks is a real business with papers to show. Tap any photo to see it bigger.</p>
+      </div>
+      <div class="proof" id="proof"></div>
+      <div class="official">
+        <p>These are our only accounts. If someone else uses our name, it's not us.</p>
+        <div class="socials" id="socials-legit"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOMER PHOTOS ============ -->
+  <section id="customers" class="wrap block">
+    <div class="block-head">
+      <h2 class="sec-title">Claimed na!</h2>
+      <p class="count sec-text">From buyers all over the Philippines</p>
+    </div>
+    <div class="wall" id="customer-grid"></div>
+    <button type="button" class="btn btn-ghost more" id="more-customers" hidden></button>
+  </section>
+
+  <!-- ============ HOW TO ORDER ============ -->
+  <section id="how" class="wrap block">
+    <h2 class="sec-title">How to order</h2>
+    <p class="sec-text" hidden></p>
+    <ol class="steps">
+      <li><strong>Pick your shoe and size</strong><span>Tap any shoe to see its sizes and how many pairs are left.</span></li>
+      <li><strong>Send the ready-made message</strong><span>"Order on Messenger" writes the message for you. Just press send.</span></li>
+      <li><strong>Confirm and pay</strong><span>We check the pair for you, then you pay and we ship.</span></li>
+    </ol>
+    <div class="info">
+      <div><h3>Payment</h3><p id="pay"></p></div>
+      <div><h3>Shipping</h3><p id="ship"></p></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="wrap block narrow">
+    <h2 class="sec-title">Madalas itanong</h2>
+    <p class="sec-text" hidden></p>
+    <div class="faq" id="faq-list"></div>
+  </section>
+</main>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer id="contact">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <div class="foot-logo" data-logo></div>
+      <p>Goodvibes lang. Walang peke. Safe ka dito.</p>
+      <p id="where"></p>
+    </div>
+    <div class="foot-links">
+      <a class="btn btn-flame" id="foot-mm" href="#" target="_blank" rel="noopener">Message us on Messenger</a>
+      <p>Call or text <a id="foot-tel" href="#"></a></p>
+      <div class="socials" id="socials-foot"></div>
+    </div>
+  </div>
+  <div class="wrap foot-end">
+    <p>© <span id="year"></span> Courtside Kicks</p>
+    <p id="sample-note"></p>
+  </div>
+</footer>
+
+<!-- Floating Messenger button -->
+<a class="float-mm" id="float-mm" href="#" target="_blank" rel="noopener" aria-label="Message us on Messenger">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.4 3.6 7.1V22l3.3-1.8c1 .3 2 .4 3.1.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>
+</a>
+
+<!-- ============ POPUP: order ============ -->
+<dialog class="pop" id="pop" aria-labelledby="p-name">
+  <button type="button" class="x" aria-label="Close">×</button>
+  <div class="pop-in">
+    <div class="gal">
+      <div class="gal-stage">
+        <button type="button" class="gal-full" id="p-full">Full view</button>
+        <div class="gal-track" id="p-track" tabindex="0" aria-label="Shoe photos. Swipe to see more."></div>
+        <button type="button" class="gal-btn prev" id="p-prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="gal-btn next" id="p-next" aria-label="Next photo">›</button>
+      </div>
+      <div class="gal-thumbs" id="p-thumbs"></div>
+    </div>
+    <div class="pop-body">
+      <p class="p-brand" id="p-brand"></p>
+      <h3 id="p-name"></h3>
+      <p class="p-price" id="p-price"></p>
+      <p class="p-note" id="p-note-shoe" hidden></p>
+      <p class="lbl">Choose your size</p>
+      <div class="sizes" id="p-sizes" role="radiogroup" aria-label="Size"></div>
+      <label class="lbl" for="p-buyer">Your name (optional)</label>
+      <input id="p-buyer" type="text" autocomplete="name" placeholder="Juan">
+      <p class="lbl">Your message</p>
+      <div class="msg" id="p-msg" aria-live="polite"></div>
+      <a class="btn btn-flame wide" id="p-mm" href="#" target="_blank" rel="noopener">Order on Messenger</a>
+      <a class="btn btn-ghost wide" id="p-sms" href="#">Send by text instead</a>
+      <p class="tiny" id="p-note">We copy your message too. If Messenger opens empty, just paste it.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ POPUP: photo viewer ============ -->
+<dialog class="viewer" id="viewer" aria-label="Photo, full view">
+  <div class="v-bar">
+    <span id="v-count"></span>
+    <button type="button" class="v-btn" id="v-out" aria-label="Zoom out">−</button>
+    <button type="button" class="v-btn" id="v-in" aria-label="Zoom in">+</button>
+    <button type="button" class="x" aria-label="Close full view">×</button>
+  </div>
+  <div class="v-stage" id="v-stage"><img id="v-img" alt=""></div>
+  <button type="button" class="gal-btn prev" id="v-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="gal-btn next" id="v-next" aria-label="Next photo">›</button>
+  <p id="v-cap"></p>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

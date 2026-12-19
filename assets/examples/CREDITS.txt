@@ -1,0 +1,5 @@
+Example photos from Unsplash (free license, commercial use OK: https://unsplash.com/license)
+ex1-a..e  https://unsplash.com/photos/ (ids 1710553455489, 1710643301117, 1710553455491, 1710553455716, 1710643301219)
+ex2       photo-1695073621086-aa692bc32a3d
+ex3       photo-1663166552284-b237542c82db
+Only used for the example shoes. Delete this folder once the real shoes are added.
