@@ -105,8 +105,26 @@ function showDemo(s) {
     hero_link: s.hero_link || "#shop",
     socials: Object.fromEntries(SOCIALS.map(x => [x.name, x.url || home[x.name] || ""]))
   });
-  $("draft").textContent = "Preview only: the sale banner and the extra social buttons are examples. Customers don't see them.";
+  $("draft").textContent = "Preview only: the sale banner, the 100 example shoes and the extra social buttons are examples. Customers don't see them.";
   $("draft").hidden = false;
+}
+
+// 100 example shoes for the preview, made in the browser only (never saved, nothing to delete).
+function demoShoes() {
+  const brands = ["Li-Ning", "Anta", "361°", "Peak", "Nike", "Adidas", "Puma", "New Balance", "Under Armour", "Way of Wade"];
+  const pics = ["ex1-a", "ex1-b", "ex1-c", "ex1-d", "ex1-e", "ex2", "ex3"].map(n => `assets/examples/${n}.jpg`);
+  return Array.from({ length: 100 }, (_, i) => {
+    const price = 3500 + (i * 370) % 6000;
+    const kind = i % 9;                 // mix of normal, sale, low stock, sold out, pre-order
+    return {
+      name: `Example shoe ${i + 1}`, brand: brands[i % brands.length],
+      price, sale_price: kind === 1 || kind === 5 ? Math.round(price * 0.8 / 100) * 100 : null,
+      photos: [pics[i % pics.length], pics[(i + 3) % pics.length]],
+      sizes: [8, 8.5, 9, 9.5, 10, 11].map((s, j) => ({ s: String(s), q: kind === 3 ? (j === 2 ? 1 : 0) : kind === 7 ? 0 : (i + j) % 4 })),
+      status: kind === 7 ? "sold out" : kind === 8 ? "pre-order" : "available",
+      tag: i % 10 === 0 ? "New" : ""
+    };
+  });
 }
 
 /* ---------- 1b. Social media links ---------- */
@@ -237,7 +255,7 @@ async function loadStock() {
       ]);
       if (settings[0]) applyStore(settings[0].data);
       if (DEMO) showDemo(settings[0]?.data || {});
-      raw = shoes;
+      raw = DEMO ? [...shoes, ...demoShoes()] : shoes;
       proof = photos.filter(g => g.kind === "proof").map(g => ({ photo: g.photo_url, title: g.title, text: g.caption }));
       customers = photos.filter(g => g.kind === "customer").map(g => ({ photo: g.photo_url, caption: g.caption }));
       renderGallery();

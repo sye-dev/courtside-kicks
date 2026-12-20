@@ -249,7 +249,20 @@ function renderShoes() {
     </button>`;
   }).join("") || `<p class="muted">No shoes yet. Tap "+ Add shoe".</p>`;
   $("ex-bar").hidden = !shoes.some(s => s.is_example);
+  $("del-all").hidden = !shoes.length;
 }
+// Start over: removes every shoe and its photos. Asks twice because it can't be undone.
+$("del-all").addEventListener("click", async () => {
+  const n = shoes.length;
+  if (prompt(`This deletes ALL ${n} shoes and their photos. It can't be undone.\n\nType DELETE to continue.`) !== "DELETE") return toast("Nothing deleted.");
+  const all = [...shoes];
+  const { data: gone, error } = await sb.from("products").delete().in("id", all.map(s => s.id)).select("id");
+  if (error || !gone?.length) return toast("Not deleted: " + (error?.message || "you may be logged out. Log in again and retry."), true);
+  const goneIds = new Set(gone.map(g => g.id));
+  all.filter(s => goneIds.has(s.id)).forEach(s => photosOf(s).forEach(removePhoto));
+  toast(`Deleted ${gone.length} shoes ✓`);
+  loadShoes();
+});
 // Example shoes: one button removes them all. Their photos are site files, so nothing to clean up in storage.
 $("ex-delete").addEventListener("click", async () => {
   const n = shoes.filter(s => s.is_example).length;

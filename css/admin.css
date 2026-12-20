@@ -153,3 +153,4 @@ body.admin{background:var(--cream)}
 .ex-pill{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e8e0ff;color:#3d2a8a;vertical-align:2px}
 .ex-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;margin:0 0 12px;border:2px dashed #b9a6f0;border-radius:14px;background:#f6f2ff}
 .ex-bar p{margin:0;font-size:14.5px}
+.del-all{margin:28px 0 0;text-align:center}
