@@ -662,7 +662,7 @@ $("st-add-faq").addEventListener("click", () => {
   $("st-faq").querySelector(".faq-row:last-child .fq").focus();
 });
 dropZone($("st-drop"), ([file]) => { heroFile = file; heroRemoved = false; showHero(URL.createObjectURL(file)); });
-$("st-remove").addEventListener("click", () => { heroFile = null; heroRemoved = true; showHero(""); toast("Photo removed. Tap Save to keep the change."); });
+$("st-remove").addEventListener("click", () => { heroFile = null; heroRemoved = true; showHero(""); toast("Banner removed. Tap Save to keep the change."); });
 $("st-form").addEventListener("submit", async e => {
   e.preventDefault();
   const btn = $("st-save");

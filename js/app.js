@@ -77,14 +77,11 @@ $("year").textContent = new Date().getFullYear();
 // Store info saved on the admin page (Store info tab) replaces the defaults above.
 function applyStore(s) {
   const txt = (id, v) => { if (v) $(id).textContent = v; };
-  if (s.headline) $("hero-title").innerHTML = s.headline.split("\n").map(esc).join("<br>");
-  txt("hero-sub", s.subtext); txt("pay", s.payment); txt("ship", s.shipping); txt("where", s.where);
+  txt("pay", s.payment); txt("ship", s.shipping); txt("where", s.where);
   if (s.phone) { $("foot-tel").textContent = s.phone; $("foot-tel").href = "tel:+63" + s.phone.replace(/\D/g, "").replace(/^(63|0)/, ""); }
-  if ("hero_photo" in s) {
-    $("hero-photo").hidden = !s.hero_photo;
-    $("hero").classList.toggle("no-photo", !s.hero_photo);
-    if (s.hero_photo) $("hero-img").src = s.hero_photo;
-  }
+  // Banner: shown only when the owner adds one. No banner = the shoes come first.
+  $("hero").hidden = !s.hero_photo;
+  if (s.hero_photo) $("hero-img").src = s.hero_photo;
   if (Array.isArray(s.badges)) { badges = s.badges; renderBadges(); }
   if (Array.isArray(s.sections)) applySections(s.sections);
   if (s.socials) {
@@ -273,7 +270,7 @@ function renderGrid() {
   $("empty").textContent = noStock && loadFailed && !PRODUCTS.length
     ? "Can't load the shoes right now. Please refresh, or message us on Messenger to ask what's in stock."
     : noStock ? "New stock coming soon! Message us on Messenger to ask what's available."
-    : "Wala pang ganyang size or brand ngayon. Try another filter, or message us and we'll check for you.";
+    : "No shoes match that size or brand right now. Try another filter, or message us and we'll check for you.";
   $("empty").hidden = list.length > 0;
   const rest = list.length - shown;
   $("more-shoes").hidden = rest <= 0;
@@ -320,7 +317,7 @@ let cur = null, pick = "";
 function message() {
   const who = $("p-buyer").value.trim();
   const sz = !pick ? (cur.sizes.length ? "(please choose)" : "(my size)") : /^\d/.test(pick) ? "US " + pick : pick;   // "10" -> "US 10", "EU 42" stays
-  return `Hi ${C.store}! I'd like to ${cur.pre ? "pre-order" : "order"}:\n${cur.name} (${cur.brand})\nSize: ${sz}\nPrice: ${peso(cur.price)}${cur.was ? " (sale)" : ""}\n${cur.pre ? "When po ang dating?" : "Available pa po?"}${who ? "\n– " + who : ""}`;
+  return `Hi ${C.store}! I'd like to ${cur.pre ? "pre-order" : "order"}:\n${cur.name} (${cur.brand})\nSize: ${sz}\nPrice: ${peso(cur.price)}${cur.was ? " (sale)" : ""}\n${cur.pre ? "When will it arrive?" : "Is it still available?"}${who ? "\n– " + who : ""}`;
 }
 function updateMessage() {
   const t = message();

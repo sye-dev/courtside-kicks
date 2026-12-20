@@ -47,29 +47,16 @@
   <div class="wrap chips" id="brands" role="group" aria-label="Filter by brand"></div>
 </header>
 
-<!-- ============ BANNER ============ -->
-<section class="hero" id="hero">
-  <div class="banner">
-    <div class="hero-copy">
-      <h1 id="hero-title">Walang peke.<br>Safe ka dito.</h1>
-      <p class="hero-sub" id="hero-sub">Authentic basketball shoes from Cabiao, Nueva Ecija. Pick your pair here, then order straight on Messenger.</p>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="#shop">See what's in stock</a>
-        <a class="btn btn-line-light" href="#legit">Why you can trust us</a>
-      </div>
-    </div>
-    <figure class="hero-photo" id="hero-photo">
-      <img id="hero-img" src="assets/hero.jpg" alt="A fan of colorful basketball shoes laid out on white tiles" width="388" height="590">
-    </figure>
-  </div>
-  <ul class="wrap stickers" id="badges" aria-label="About the store"></ul>
+<!-- ============ BANNER (optional picture, e.g. a sale; set on the admin page) ============ -->
+<section class="hero" id="hero" hidden>
+  <img id="hero-img" alt="Courtside Kicks banner">
 </section>
 
 <main>
   <!-- ============ SHOP ============ -->
   <section id="shop" class="wrap block">
     <div class="block-head">
-      <h2 class="sec-title">Nasa stock ngayon</h2>
+      <h2 class="sec-title">In stock now</h2>
       <p class="count" id="count"></p>
     </div>
     <p class="sec-text" hidden></p>
@@ -87,7 +74,9 @@
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
     <button type="button" class="btn btn-flame more" id="more-shoes" hidden></button>
-    <p class="empty" id="empty" hidden>Wala pang ganyang size or brand ngayon. Try another filter, or message us and we'll check for you.</p>
+    <p class="empty" id="empty" hidden>No shoes match that size or brand right now. Try another filter, or message us and we'll check for you.</p>
+    <!-- trust points, under the shoes -->
+    <ul class="stickers" id="badges" aria-label="About the store"></ul>
   </section>
 
   <!-- ============ LEGIT CHECK ============ -->
@@ -108,7 +97,7 @@
   <!-- ============ CUSTOMER PHOTOS ============ -->
   <section id="customers" class="wrap block">
     <div class="block-head">
-      <h2 class="sec-title">Claimed na!</h2>
+      <h2 class="sec-title">Happy customers</h2>
       <p class="count sec-text">From buyers all over the Philippines</p>
     </div>
     <div class="wall" id="customer-grid"></div>
@@ -132,7 +121,7 @@
 
   <!-- ============ FAQ ============ -->
   <section id="faq" class="wrap block narrow">
-    <h2 class="sec-title">Madalas itanong</h2>
+    <h2 class="sec-title">Questions</h2>
     <p class="sec-text" hidden></p>
     <div class="faq" id="faq-list"></div>
   </section>
@@ -143,7 +132,7 @@
   <div class="wrap foot">
     <div class="foot-brand">
       <div class="foot-logo" data-logo></div>
-      <p>Goodvibes lang. Walang peke. Safe ka dito.</p>
+      <p>Good vibes only. No fakes. You're safe here.</p>
       <p id="where"></p>
     </div>
     <nav class="foot-nav" aria-label="Footer">

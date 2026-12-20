@@ -11,7 +11,7 @@
 // ---------- 1. Store info ----------
 const CONFIG = {
   store: "Courtside Kicks",
-  tagline: "Goodvibes lang · Walang peke · Safe ka dito",
+  tagline: "Good vibes only · No fakes · You're safe here",
   logo: "assets/logo.jpg",                   // the store logo (from the Facebook page)
   pageId: "61581673587414",                  // Facebook page ID, used for Messenger links
   fbUrl: "https://www.facebook.com/profile.php?id=61581673587414",
@@ -47,8 +47,8 @@ const SOCIALS = [
 // The owner changes all of this on the admin page (admin.html → Store info).
 // These are only used until the first save there.
 const BADGES = [
-  { title: "100% authentic",       text: "Walang peke" },
-  { title: "DTI & BIR registered", text: "Legit na negosyo" },
+  { title: "100% authentic",       text: "No fakes, ever" },
+  { title: "DTI & BIR registered", text: "A real, legal business" },
   { title: "Meta Verified",        text: "Our only FB account" },
   { title: "74K followers",        text: "and counting on Facebook" }
 ];
@@ -56,11 +56,11 @@ const BADGES = [
 // Page sections, in order. The owner can hide, rename and move them on the admin page.
 // "shop" is always shown.
 const SECTIONS = [
-  { id: "shop",      name: "Shoes",           show: true, title: "Nasa stock ngayon", text: "" },
+  { id: "shop",      name: "Shoes",           show: true, title: "In stock now", text: "" },
   { id: "legit",     name: "Legit check",     show: true, title: "Registered, verified, and here to stay", text: "Courtside Kicks is a real business with papers to show. Tap any photo to see it bigger." },
-  { id: "customers", name: "Customer photos", show: true, title: "Claimed na!", text: "From buyers all over the Philippines" },
+  { id: "customers", name: "Customer photos", show: true, title: "Happy customers", text: "From buyers all over the Philippines" },
   { id: "how",       name: "How to order",    show: true, title: "How to order", text: "" },
-  { id: "faq",       name: "FAQ",             show: true, title: "Madalas itanong", text: "" }
+  { id: "faq",       name: "FAQ",             show: true, title: "Questions", text: "" }
 ];
 
 // ---------- 3. Backup lists (used only if the database can't be reached, or with no database) ----------
@@ -71,9 +71,9 @@ const CUSTOMERS = [];
 
 // ---------- 6. Questions (FAQ) ----------
 const FAQ = [
-  { q: "Original po ba lahat?",       a: "Yes. Every pair is authentic and checked before it ships. Walang peke dito." },
+  { q: "Are all the shoes original?", a: "Yes. Every pair is authentic and checked before it ships. No fakes here." },
   { q: "How do I know my size?",      a: "Sizes are in US. Message us your usual size and the brand you wear, and we'll help you pick." },
-  { q: "Pwede COD?",                  a: "Yes, COD is available. GCash is also accepted." },
+  { q: "Can I pay cash on delivery?",                a: "Yes, COD is available. GCash is also accepted." },
   { q: "How long is shipping?",       a: "Usually 2–5 days in Luzon and 5–8 days for Visayas and Mindanao, depending on the courier." },
-  { q: "Pwede ba mag-reserve?",       a: "Message us on Messenger. We can hold a pair for a short time with a down payment." }
+  { q: "Can I reserve a pair?", a: "Message us on Messenger. We can hold a pair for a short time with a down payment." }
 ];

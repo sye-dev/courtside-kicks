@@ -128,21 +128,21 @@
 
   <!-- Store info -->
   <section class="panel a-wrap" id="p-store" hidden>
-    <div class="a-head"><div><h2>Store info</h2><p class="muted">The words and photo at the top of the shop, and your contact details.</p></div></div>
+    <div class="a-head"><div><h2>Store info</h2><p class="muted">The banner at the top of the shop, the trust points, and your contact details.</p></div></div>
     <form id="st-form" class="st-form">
-      <p class="lbl">Top photo <span class="lbl-note">Shown beside the headline. You can remove it.</span></p>
+      <p class="lbl">Banner (optional) <span class="lbl-note">A wide picture at the very top, like a sale. Remove it and shoppers see the shoes first.</span></p>
       <div class="st-photo">
-        <div class="drop" id="st-drop" role="button" tabindex="0" aria-label="Change the top photo">
+        <div class="drop" id="st-drop" role="button" tabindex="0" aria-label="Change the banner">
           <img id="st-img" alt=""><span id="st-none">No photo. Tap or drop one here.</span>
           <input type="file" accept="image/*" hidden>
         </div>
-        <button type="button" class="link danger" id="st-remove">Remove photo</button>
+        <button type="button" class="link danger" id="st-remove">Remove banner</button>
       </div>
-      <label>Headline <textarea id="st-headline" rows="2" maxlength="60"></textarea></label>
-      <label>Text under the headline <textarea id="st-subtext" rows="3" maxlength="200"></textarea></label>
-      <p class="lbl">Stickers under the headline <span class="lbl-note">Up to 6. Update "74K followers" here when it grows.</span></p>
+      <label hidden>Headline <textarea id="st-headline" rows="2" maxlength="60"></textarea></label>
+      <label hidden>Text under the headline <textarea id="st-subtext" rows="3" maxlength="200"></textarea></label>
+      <p class="lbl">Trust points (shown under the shoes) <span class="lbl-note">Up to 6. Update "74K followers" here when it grows.</span></p>
       <div id="st-badges" class="st-faq"></div>
-      <button type="button" class="btn btn-line" id="st-add-badge">+ Add sticker</button>
+      <button type="button" class="btn btn-line" id="st-add-badge">+ Add trust point</button>
 
       <label>Phone <input id="st-phone" inputmode="tel" maxlength="20" placeholder="0915 452 3418"></label>
       <label>Location <input id="st-where" maxlength="60"></label>
