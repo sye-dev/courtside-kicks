@@ -105,8 +105,6 @@ function showDemo(s) {
     hero_link: s.hero_link || "#shop",
     socials: Object.fromEntries(SOCIALS.map(x => [x.name, x.url || home[x.name] || ""]))
   });
-  $("draft").textContent = "Preview only: the sale banner, the 100 example shoes and the extra social buttons are examples. Customers don't see them.";
-  $("draft").hidden = false;
 }
 
 // 100 example shoes for the preview, made in the browser only (never saved, nothing to delete).
