@@ -561,7 +561,7 @@ async function replacePhoto(g, file) {
 });
 
 /* ---------- 7. Store info (headline, top photo, followers, contact) ---------- */
-const ST_FIELDS = ["headline", "subtext", "phone", "where", "payment", "shipping"];
+const ST_FIELDS = ["headline", "subtext", "hero_link", "phone", "where", "payment", "shipping"];
 let store = {}, heroFile = null, heroRemoved = false;
 function showHero(src) {
   $("st-img").src = src || ""; $("st-img").hidden = !src;
@@ -674,6 +674,7 @@ $("st-form").addEventListener("submit", async e => {
     next.socials = Object.fromEntries([...document.querySelectorAll("[data-soc]")].map(el => [el.dataset.soc, el.value.trim()]));
     const bad = Object.entries(next.socials).find(([, url]) => url && !/^https:\/\//i.test(url));
     if (bad) throw new Error(`the ${bad[0]} link should start with https://`);
+    if (next.hero_link && !/^(https:\/\/|#)/i.test(next.hero_link)) throw new Error("the banner link should start with https://");
     next.faq = faqRows.map(f => ({ q: f.q.trim(), a: f.a.trim() })).filter(f => f.q && f.a);
     next.badges = badgeRows.map(b => ({ title: b.title.trim(), text: b.text.trim() })).filter(b => b.title);
     next.sections = secRows.map(s => ({ id: s.id, show: s.id === "shop" || s.show !== false, title: s.title.trim(), text: s.text.trim() }));

@@ -82,6 +82,10 @@ function applyStore(s) {
   // Banner: shown only when the owner adds one. No banner = the shoes come first.
   $("hero").hidden = !s.hero_photo;
   if (s.hero_photo) $("hero-img").src = s.hero_photo;
+  // Optional banner link: a web link (https://…) or a part of this page (#shop).
+  const link = /^(https:\/\/|#)/i.test(s.hero_link || "") ? s.hero_link : "";
+  if (link) { $("hero-link").href = link; if (link[0] !== "#") { $("hero-link").target = "_blank"; $("hero-link").rel = "noopener"; } }
+  else $("hero-link").removeAttribute("href");
   if (Array.isArray(s.badges)) { badges = s.badges; renderBadges(); }
   if (Array.isArray(s.sections)) applySections(s.sections);
   if (s.socials) {
@@ -89,6 +93,20 @@ function applyStore(s) {
     renderSocials("socials-legit"); renderSocials("socials-foot");
   }
   if (Array.isArray(s.faq)) renderFaq(s.faq);
+}
+
+/* ---------- 1a. Preview mode: add ?demo to the address to see an example sale
+   banner and example social buttons. Real visitors never see these. ---------- */
+const DEMO = new URLSearchParams(location.search).has("demo");
+function showDemo(s) {
+  const home = { TikTok: "https://www.tiktok.com/", Instagram: "https://www.instagram.com/", YouTube: "https://www.youtube.com/", Shopee: "https://shopee.ph/" };
+  applyStore({
+    hero_photo: s.hero_photo || "assets/demo-banner.jpg",
+    hero_link: s.hero_link || "#shop",
+    socials: Object.fromEntries(SOCIALS.map(x => [x.name, x.url || home[x.name] || ""]))
+  });
+  $("draft").textContent = "Preview only: the sale banner and the extra social buttons are examples. Customers don't see them.";
+  $("draft").hidden = false;
 }
 
 /* ---------- 1b. Social media links ---------- */
@@ -218,6 +236,7 @@ async function loadStock() {
         fromSupabase("site_settings", "select=data&id=eq.1")
       ]);
       if (settings[0]) applyStore(settings[0].data);
+      if (DEMO) showDemo(settings[0]?.data || {});
       raw = shoes;
       proof = photos.filter(g => g.kind === "proof").map(g => ({ photo: g.photo_url, title: g.title, text: g.caption }));
       customers = photos.filter(g => g.kind === "customer").map(g => ({ photo: g.photo_url, caption: g.caption }));
