@@ -268,6 +268,7 @@ function renderGrid() {
   // Empty shop: a friendly message instead of empty filters.
   const noStock = !items.length;
   document.querySelector("#shop .tools").hidden = noStock;
+  $("brands").hidden = noStock;
   if (noStock) $("count").textContent = "";
   $("empty").textContent = noStock && loadFailed && !PRODUCTS.length
     ? "Can't load the shoes right now. Please refresh, or message us on Messenger to ask what's in stock."
@@ -305,6 +306,7 @@ $("brands").addEventListener("click", e => {
   brand = b.dataset.b; shown = PAGE;
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
   renderGrid();
+  $("shop").scrollIntoView();   // the brand buttons sit in the header, so jump to the shoes
 });
 $("size").addEventListener("change", e => { size = e.target.value; shown = PAGE; renderGrid(); });
 $("sort").addEventListener("change", e => { sort = e.target.value; shown = PAGE; renderGrid(); });
@@ -448,6 +450,13 @@ const spy = new IntersectionObserver(entries => entries.forEach(en => {
   if (en.isIntersecting) navLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id));
 }), { rootMargin: "-45% 0px -50% 0px" });
 navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
+
+// Phones: the menu button opens and closes the section links.
+const menuBtn = $("menu-btn");
+const setMenu = open => { document.body.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", open); };
+menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+document.querySelector(".links").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 // Close buttons and tapping outside close any popup.
 document.querySelectorAll("dialog").forEach(d => {

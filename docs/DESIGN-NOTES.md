@@ -1,6 +1,8 @@
 # Design notes — Courtside Kicks
 
-> **2026-12-21: switched to a simple black-and-white style at the owner's request** (white page, black text/buttons, no tilts or stickers, logo shown in grayscale, shoe photos stay in color). The notes below describe the earlier cream/brown/orange design; the old CSS is in git history.
+> **2026-12-21: layout changed to a simple online-store layout, black and white, at the owner's request:** black top bar, centered logo with a menu button and Messenger icon, brand buttons under the header (they filter the shoes), full-width black banner, Montserrat font with bold italic titles, plain product cards (name, brand, price; sizes show in the order popup), black footer.
+>
+> **Earlier the same day: switched to a simple black-and-white style at the owner's request** (white page, black text/buttons, no tilts or stickers, logo shown in grayscale, shoe photos stay in color). The notes below describe the earlier cream/brown/orange design; the old CSS is in git history.
 
 
 Built from the store's own Facebook brand, not a template.
