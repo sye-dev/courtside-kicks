@@ -1,5 +1,8 @@
 # Design notes — Courtside Kicks
 
+> **2026-12-21: switched to a simple black-and-white style at the owner's request** (white page, black text/buttons, no tilts or stickers, logo shown in grayscale, shoe photos stay in color). The notes below describe the earlier cream/brown/orange design; the old CSS is in git history.
+
+
 Built from the store's own Facebook brand, not a template.
 
 ## Where the look comes from
