@@ -39,10 +39,13 @@
       <span class="brand-logo" data-logo></span>
       <span class="brand-name">Courtside Kicks</span>
     </a>
+    <div class="top-right">
+    <button type="button" class="icon-btn cart-btn" id="cart-btn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="cart-count" id="cart-count" hidden>0</span></button>
     <a class="top-mm" id="top-mm" href="#" target="_blank" rel="noopener" aria-label="Message us on Messenger">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.4 3.6 7.1V22l3.3-1.8c1 .3 2 .4 3.1.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>
       <span>Message us</span>
     </a>
+    </div>
   </div>
   <div class="wrap chips" id="brands" role="group" aria-label="Filter by brand"></div>
 </header>
@@ -109,8 +112,8 @@
     <h2 class="sec-title">How to order</h2>
     <p class="sec-text" hidden></p>
     <ol class="steps">
-      <li><strong>Pick your shoe and size</strong><span>Tap any shoe to see its sizes and how many pairs are left.</span></li>
-      <li><strong>Send the ready-made message</strong><span>"Order on Messenger" writes the message for you. Just press send.</span></li>
+      <li><strong>Pick your shoe and size</strong><span>Tap any shoe to see its sizes. Need a size that's not listed? Tap "Other size".</span></li>
+      <li><strong>Add to cart and fill in your address</strong><span>One simple form. Sold-out size? Pick it anyway to pre-order.</span></li>
       <li><strong>Confirm and pay</strong><span>We check the pair for you, then you pay and we ship.</span></li>
     </ol>
     <div class="info">
@@ -179,16 +182,62 @@
       <p class="p-note" id="p-note-shoe" hidden></p>
       <p class="lbl">Choose your size</p>
       <div class="sizes" id="p-sizes" role="radiogroup" aria-label="Size"></div>
-      <label class="lbl" for="p-buyer">Your name (optional)</label>
-      <input id="p-buyer" type="text" autocomplete="name" placeholder="Juan">
-      <p class="lbl">Your message</p>
-      <div class="msg" id="p-msg" aria-live="polite"></div>
-      <a class="btn btn-flame wide" id="p-mm" href="#" target="_blank" rel="noopener">Order on Messenger</a>
-      <a class="btn btn-ghost wide" id="p-sms" href="#">Send by text instead</a>
-      <p class="tiny" id="p-note">We copy your message too. If Messenger opens empty, just paste it.</p>
+      <div class="custom-size" id="p-custom-box" hidden>
+        <label class="lbl" for="p-custom">Your size</label>
+        <input id="p-custom" type="text" maxlength="12" placeholder="e.g. US 12 or EU 46">
+      </div>
+      <p class="pre-note" id="p-pre-note" hidden>Pre-order: we'll confirm the price and arrival date with you on Messenger before you pay.</p>
+      <p class="form-err" id="p-err" role="alert" hidden></p>
+      <button type="button" class="btn btn-flame wide" id="p-add">Add to cart</button>
+      <button type="button" class="btn btn-ghost wide" id="p-buy">Buy now</button>
     </div>
   </div>
 </dialog>
+
+<!-- ============ POPUP: cart + delivery details ============ -->
+<dialog class="pop cart" id="cart" aria-labelledby="cart-title">
+  <button type="button" class="x" aria-label="Close">×</button>
+  <div class="pop-body">
+    <h3 id="cart-title">Your cart</h3>
+    <ul class="cart-list" id="cart-list"></ul>
+    <p class="cart-total" id="cart-total"></p>
+    <p class="tiny" id="cart-empty" hidden>Your cart is empty. Tap a shoe to add it.</p>
+
+    <form id="ship-form" class="ship" novalidate>
+      <h4>Delivery details</h4>
+      <p class="tiny">Fill this in once. It goes straight into your Messenger message, so we can ship faster.</p>
+      <div class="two">
+        <label>Delivery
+          <select id="f-method"><option value="ship">Ship (J&amp;T or LBC)</option><option value="meetup">Meet-up in Cabiao</option></select>
+        </label>
+        <label>Payment
+          <select id="f-pay"><option>GCash</option><option>Cash on delivery (COD)</option></select>
+        </label>
+      </div>
+      <label>Full name <input id="f-name" autocomplete="name" maxlength="60" required></label>
+      <label>Mobile number <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09XX XXX XXXX" required></label>
+      <div class="addr" id="f-addr">
+        <label>House no., street, building <input id="f-street" autocomplete="address-line1" maxlength="100" required></label>
+        <label>Barangay <input id="f-brgy" maxlength="60" required></label>
+        <div class="two">
+          <label>City / Municipality <input id="f-city" autocomplete="address-level2" maxlength="60" required></label>
+          <label>Province <input id="f-prov" autocomplete="address-level1" maxlength="60" required></label>
+        </div>
+        <label>ZIP code (optional) <input id="f-zip" inputmode="numeric" autocomplete="postal-code" maxlength="4"></label>
+      </div>
+      <label>Landmark or notes for the rider (optional) <textarea id="f-notes" rows="2" maxlength="250" placeholder="e.g. Blue gate beside the sari-sari store"></textarea></label>
+      <label class="check"><input type="checkbox" id="f-remember"> Remember my details on this phone</label>
+      <p class="form-err" id="f-err" role="alert" hidden></p>
+      <button type="submit" class="btn btn-flame wide" id="f-send">Send order on Messenger</button>
+      <a class="btn btn-ghost wide" id="f-sms" href="#">Send by text instead</a>
+      <details class="see-msg"><summary>See the message</summary><div class="msg" id="f-msg"></div></details>
+      <p class="tiny" id="f-note">We copy your message too. If Messenger opens empty, just paste it.</p>
+      <button type="button" class="link" id="cart-clear">Empty the cart</button>
+    </form>
+  </div>
+</dialog>
+
+<p class="toast" id="toast" role="status" hidden></p>
 
 <!-- ============ POPUP: photo viewer ============ -->
 <dialog class="viewer" id="viewer" aria-label="Photo, full view">

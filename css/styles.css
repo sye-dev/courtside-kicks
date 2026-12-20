@@ -285,4 +285,45 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .gal-full{position:absolute;top:10px;left:10px;z-index:1;border:1px solid #000;background:rgba(255,255,255,.94);color:var(--brown);font:700 14px var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer}
 .gal-slide{cursor:zoom-in}
 
+/* ---------- 14. Pre-order, cart and delivery form ---------- */
+.top-right{grid-column:3;justify-self:end;display:flex;align-items:center;gap:2px}
+.top-right .top-mm{grid-column:auto}
+.cart-btn{position:relative}
+.cart-count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#000;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.sz.pre small{color:#000;font-weight:800}
+.sz.other span{font-size:14px}
+.custom-size{margin-top:10px}
+.pre-note{margin:12px 0 0;padding:10px 12px;border:1px solid #000;border-radius:8px;font-size:14px}
+.form-err{margin:10px 0 0;color:var(--alert);font-weight:600;font-size:14.5px}
+.cart{width:min(560px,100vw - 24px)}
+.cart h3{margin-top:0}
+.cart-list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #e5e5e5}
+.cart-list li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e5e5e5}
+.cart-list img{width:64px;height:64px;object-fit:cover;border:1px solid #e5e5e5}
+.cart-list strong{display:block;font-size:15px;line-height:1.3}
+.cart-list .muted{display:block;font-size:13px;color:#666}
+.cart-list .pre-tag{display:inline-block;margin-left:4px;padding:0 7px;border:1px solid #000;border-radius:999px;font-size:11.5px;font-weight:700;color:#000}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button,.rm{width:32px;height:32px;border-radius:50%;border:1px solid #000;background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#000}
+.rm{border-color:#ccc;color:#666}
+.cart-total{margin:12px 0 0;font-weight:800;font-size:18px}
+.cart-total small{display:block;font-weight:500;font-size:13px;color:#666}
+.ship{margin-top:22px;padding-top:18px;border-top:1px solid #000}
+.ship h4{margin:0;font-size:18px;font-weight:800;font-style:italic}
+.ship label{display:block;margin-top:12px;font-size:14px;font-weight:700}
+.ship input,.ship select,.ship textarea{display:block;width:100%;margin-top:5px;min-height:46px;padding:8px 12px;border-radius:8px;border:1px solid #000;background:#fff;font:16px var(--sans);color:#000}
+.ship textarea{min-height:0;resize:vertical}
+.ship .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media(max-width:480px){.ship .two{grid-template-columns:1fr}}
+.ship .check{display:flex;align-items:center;gap:10px;font-weight:600}
+.ship .check input{width:22px;min-height:22px;margin:0}
+.ship [aria-invalid="true"]{border:2px solid var(--alert)}
+.ship .btn{margin-top:14px}
+.see-msg{margin-top:12px;font-size:14px}
+.see-msg summary{cursor:pointer;font-weight:600}
+.see-msg .msg{margin-top:8px}
+.link{background:none;border:0;padding:8px 0;font:600 14px var(--sans);text-decoration:underline;cursor:pointer;color:#666}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:40;margin:0;background:#000;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.3);white-space:nowrap}
+.toast button{margin-left:10px;background:none;border:0;color:#fff;font:700 15px var(--sans);text-decoration:underline;cursor:pointer}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

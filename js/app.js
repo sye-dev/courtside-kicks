@@ -345,24 +345,16 @@ $("sort").addEventListener("change", e => { sort = e.target.value; shown = PAGE;
 $("more-shoes").addEventListener("click", () => { shown += PAGE; renderGrid(); });
 $("grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openOrder(items[+c.dataset.i]); });
 
-/* ---------- 5. Order popup (writes the Messenger message) ---------- */
+/* ---------- 5. Order popup: pick a size, then add to cart ---------- */
 const pop = $("pop");
-let cur = null, pick = "";
+// pick = { s: "9", pre: true/false, custom: true/false }
+let cur = null, pick = null;
+const sizeLabel = s => /^\d/.test(s) ? "US " + s : s;   // "10" -> "US 10", "EU 42" stays
 
-function message() {
-  const who = $("p-buyer").value.trim();
-  const sz = !pick ? (cur.sizes.length ? "(please choose)" : "(my size)") : /^\d/.test(pick) ? "US " + pick : pick;   // "10" -> "US 10", "EU 42" stays
-  return `Hi ${C.store}! I'd like to ${cur.pre ? "pre-order" : "order"}:\n${cur.name} (${cur.brand})\nSize: ${sz}\nPrice: ${peso(cur.price)}${cur.was ? " (sale)" : ""}\n${cur.pre ? "When will it arrive?" : "Is it still available?"}${who ? "\n– " + who : ""}`;
-}
-function updateMessage() {
-  const t = message();
-  $("p-msg").textContent = t;
-  $("p-mm").href = mm(t);
-  $("p-sms").href = `sms:${C.phone}?&body=${encodeURIComponent(t)}`;
-}
 function openOrder(p) {
   cur = p;
-  pick = p.sizes.length === 1 ? p.sizes[0] : "";
+  const open = p.all.filter(z => z.q !== 0);
+  pick = open.length === 1 && !p.sold ? { s: open[0].s, pre: p.pre, custom: false } : null;
   // Photo gallery: swipe on phones, arrows or thumbnails on computers.
   const many = p.photos.length > 1;
   $("p-track").innerHTML = p.photos.map((src, i) =>
@@ -374,17 +366,32 @@ function openOrder(p) {
   $("p-track").scrollLeft = 0;
   $("p-brand").textContent = p.brand;
   $("p-name").textContent = p.name;
-  $("p-price").innerHTML = (p.was ? `<s>${peso(p.was)}</s> ` : "") + peso(p.price) + (p.sold ? " · Sold out" : p.pre ? " · Pre-order" : "");
+  $("p-price").innerHTML = (p.was ? `<s>${peso(p.was)}</s> ` : "") + peso(p.price) + (p.sold ? " · Sold out, pre-order open" : p.pre ? " · Pre-order" : "");
   $("p-note-shoe").textContent = p.note;
   $("p-note-shoe").hidden = !p.note;
-  $("p-sizes").innerHTML = p.sizes.length
-    ? p.all.map(z => z.q === 0
-        ? `<button type="button" class="sz" disabled aria-label="Size ${esc(z.s)}, sold out"><span>${esc(z.s)}</span><small>Sold out</small></button>`
-        : `<button type="button" class="sz" role="radio" aria-checked="${z.s === pick}" data-s="${esc(z.s)}"><span>${esc(z.s)}</span>${p.pre ? "<small>Pre-order</small>" : z.q !== null ? `<small>${z.q === 1 ? "Last pair" : z.q + " left"}</small>` : ""}</button>`).join("")
-    : p.pre ? `<p class="tiny">Any size can be pre-ordered. Write your size in the message.</p>`
-    : `<p class="tiny">Sold out. Message us and we'll tell you when it's back.</p>`;
-  updateMessage();
+  // In stock: shows pairs left. Sold out: can still be picked as a pre-order. "Other size": any size.
+  $("p-sizes").innerHTML = p.all.map(z => {
+    const pre = p.pre || p.sold || z.q === 0;
+    const small = pre ? "Pre-order" : z.q !== null ? (z.q === 1 ? "Last pair" : z.q + " left") : "";
+    return `<button type="button" class="sz${pre ? " pre" : ""}" role="radio" aria-checked="${pick?.s === z.s}" data-s="${esc(z.s)}" data-pre="${pre}"><span>${esc(z.s)}</span>${small ? `<small>${small}</small>` : ""}</button>`;
+  }).join("") + `<button type="button" class="sz other pre" role="radio" aria-checked="false" data-other="1"><span>Other size</span><small>Pre-order</small></button>`;
+  $("p-custom").value = "";
+  $("p-custom-box").hidden = true;
+  $("p-err").hidden = true;
+  showPick();
   pop.showModal();
+}
+function showPick() {
+  $("p-pre-note").hidden = !pick?.pre;
+  $("p-add").textContent = pick?.pre ? "Add pre-order to cart" : "Add to cart";
+}
+function readPick() {
+  if (pick?.custom) {
+    const v = $("p-custom").value.trim();
+    if (!v) { $("p-custom").focus(); return null; }
+    return { ...pick, s: v };
+  }
+  return pick;
 }
 // Gallery controls
 const track = $("p-track");
@@ -406,15 +413,158 @@ track.addEventListener("keydown", e => {
 });
 
 $("p-sizes").addEventListener("click", e => {
-  const b = e.target.closest(".sz"); if (!b || b.disabled) return;
-  pick = b.dataset.s;
-  document.querySelectorAll(".sz").forEach(x => x.setAttribute("aria-checked", x === b));
-  updateMessage();
+  const b = e.target.closest(".sz"); if (!b) return;
+  document.querySelectorAll("#p-sizes .sz").forEach(x => x.setAttribute("aria-checked", x === b));
+  pick = b.dataset.other ? { s: "", pre: true, custom: true } : { s: b.dataset.s, pre: b.dataset.pre === "true", custom: false };
+  $("p-custom-box").hidden = !pick.custom;
+  if (pick.custom) $("p-custom").focus();
+  $("p-err").hidden = true;
+  showPick();
 });
-$("p-buyer").addEventListener("input", updateMessage);
-$("p-mm").addEventListener("click", () => {
-  try { navigator.clipboard.writeText(message()).then(() => { $("p-note").textContent = "Message copied. If Messenger opens empty, just paste it."; }, () => {}); } catch {}
+function addCurrent() {
+  const pk = readPick();
+  if (!pk) { $("p-err").textContent = pick?.custom ? "Type your size first." : "Choose your size first."; $("p-err").hidden = false; return false; }
+  addToCart(cur, pk);
+  return true;
+}
+$("p-add").addEventListener("click", () => {
+  if (!addCurrent()) return;
+  pop.close();
+  toast(`Added to cart`, true);
 });
+$("p-buy").addEventListener("click", () => { if (addCurrent()) { pop.close(); openCart(); } });
+
+/* ---------- 5b. Cart + delivery details (one standard form for every buyer) ---------- */
+// The cart is kept on the buyer's own phone only (localStorage). Nothing is sent anywhere until they tap Send.
+const CART_KEY = "ck-cart", ME_KEY = "ck-buyer";
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { cart = []; }
+const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {} renderCartCount(); };
+
+function addToCart(p, pk) {
+  const key = `${p.name}|${p.brand}|${pk.s}|${pk.pre}`;
+  const have = cart.find(x => x.key === key);
+  if (have) have.qty++;
+  else cart.push({ key, name: p.name, brand: p.brand, price: p.price, size: pk.s, pre: pk.pre, custom: pk.custom, photo: p.photo, qty: 1 });
+  saveCart();
+}
+function renderCartCount() {
+  const n = cart.reduce((t, x) => t + x.qty, 0);
+  $("cart-count").textContent = n;
+  $("cart-count").hidden = !n;
+  $("cart-btn").setAttribute("aria-label", `Cart, ${n} ${n === 1 ? "item" : "items"}`);
+}
+function renderCart() {
+  $("cart-list").innerHTML = cart.map((x, i) => `
+    <li>
+      ${x.photo ? `<img src="${esc(thumb(x.photo))}" alt="">` : "<span></span>"}
+      <div>
+        <strong>${esc(x.name)}</strong>
+        <span class="muted">${esc(x.brand)} · Size ${esc(sizeLabel(x.size))}${x.pre ? '<span class="pre-tag">Pre-order</span>' : ""}</span>
+        <span class="muted">${peso(x.price)}</span>
+        <div class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="One less">−</button><span>${x.qty}</span><button type="button" data-q="1" data-i="${i}" aria-label="One more">+</button></div>
+      </div>
+      <button type="button" class="rm" data-rm="${i}" aria-label="Remove ${esc(x.name)}">×</button>
+    </li>`).join("");
+  const total = cart.reduce((t, x) => t + x.price * x.qty, 0);
+  const hasPre = cart.some(x => x.pre);
+  $("cart-total").innerHTML = cart.length ? `Total: ${peso(total)}${hasPre ? "<small>Pre-order prices are confirmed on Messenger. Shipping fee not included.</small>" : "<small>Shipping fee not included.</small>"}` : "";
+  $("cart-empty").hidden = cart.length > 0;
+  $("ship-form").hidden = !cart.length;
+  updateOrderMsg();
+}
+function openCart() { renderCart(); $("cart").showModal(); }
+$("cart-btn").addEventListener("click", openCart);
+$("cart-list").addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"), rm = e.target.closest("[data-rm]");
+  if (q) { const x = cart[+q.dataset.i]; x.qty = Math.max(1, Math.min(9, x.qty + +q.dataset.q)); }
+  else if (rm) cart.splice(+rm.dataset.rm, 1);
+  else return;
+  saveCart(); renderCart();
+});
+$("cart-clear").addEventListener("click", () => { if (confirm("Remove everything from your cart?")) { cart = []; saveCart(); renderCart(); } });
+
+// Delivery form
+const F = ["method", "pay", "name", "phone", "street", "brgy", "city", "prov", "zip", "notes"];
+const val = k => $("f-" + k).value.trim();
+const isShip = () => val("method") === "ship";
+function syncMethod() {
+  $("f-addr").hidden = !isShip();
+  ["street", "brgy", "city", "prov"].forEach(k => ($("f-" + k).required = isShip()));
+}
+try {   // details saved earlier on this phone (only if the buyer ticked "Remember")
+  const me = JSON.parse(localStorage.getItem(ME_KEY) || "null");
+  if (me) { F.forEach(k => { if (me[k] != null) $("f-" + k).value = me[k]; }); $("f-remember").checked = true; }
+} catch {}
+syncMethod();
+
+function orderMessage() {
+  const lines = [`Hi ${C.store}! I'd like to order:`, ""];
+  cart.forEach((x, i) => {
+    lines.push(`${i + 1}. ${x.name} (${x.brand})${x.pre ? " - PRE-ORDER" : ""}`);
+    lines.push(`   Size: ${sizeLabel(x.size)}${x.custom ? " (size not listed)" : ""}`);
+    lines.push(`   Price: ${peso(x.price)}${x.qty > 1 ? ` x ${x.qty}` : ""}`);
+  });
+  const total = cart.reduce((t, x) => t + x.price * x.qty, 0);
+  lines.push("", `Total: ${peso(total)} (plus shipping)${cart.some(x => x.pre) ? "\nFor pre-orders: please confirm the price and arrival date." : ""}`);
+  lines.push("", "DELIVERY DETAILS");
+  lines.push(`Name: ${val("name")}`, `Mobile: ${val("phone")}`);
+  if (isShip()) {
+    lines.push("Delivery: Ship to my address");
+    lines.push(`Address: ${[val("street"), "Brgy. " + val("brgy"), val("city"), val("prov") + (val("zip") ? " " + val("zip") : "")].join(", ")}`);
+  } else lines.push("Delivery: Meet-up around Cabiao");
+  if (val("notes")) lines.push(`Landmark / notes: ${val("notes")}`);
+  lines.push(`Payment: ${val("pay")}`);
+  return lines.join("\n");
+}
+function updateOrderMsg() {
+  const t = orderMessage();
+  $("f-msg").textContent = t;
+  $("f-sms").href = `sms:${C.phone}?&body=${encodeURIComponent(t)}`;
+}
+function checkForm() {
+  let first = null;
+  F.forEach(k => {
+    const el = $("f-" + k);
+    let bad = el.required && !el.value.trim();
+    if (k === "phone" && el.value.trim() && el.value.replace(/\D/g, "").length < 10) bad = true;
+    el.setAttribute("aria-invalid", bad);
+    if (bad && !first) first = el;
+  });
+  $("f-err").textContent = first ? (first.id === "f-phone" && first.value ? "Check your mobile number (11 digits, like 0917 123 4567)." : "Please fill in the boxes marked in red.") : "";
+  $("f-err").hidden = !first;
+  if (first) first.focus();
+  return !first;
+}
+$("ship-form").addEventListener("input", e => { if (e.target.id === "f-method") syncMethod(); e.target.removeAttribute("aria-invalid"); updateOrderMsg(); });
+$("ship-form").addEventListener("change", e => { if (e.target.id === "f-method") { syncMethod(); updateOrderMsg(); } });
+function remember() {
+  try {
+    if ($("f-remember").checked) localStorage.setItem(ME_KEY, JSON.stringify(Object.fromEntries(F.map(k => [k, $("f-" + k).value]))));
+    else localStorage.removeItem(ME_KEY);
+  } catch {}
+}
+$("ship-form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!checkForm()) return;
+  remember();
+  const t = orderMessage();
+  try { navigator.clipboard.writeText(t).then(() => { $("f-note").textContent = "Message copied. If Messenger opens empty, just paste it."; }, () => {}); } catch {}
+  window.open(mm(t), "_blank", "noopener");
+});
+$("f-sms").addEventListener("click", e => { if (!checkForm()) e.preventDefault(); else remember(); });
+
+// Small message at the bottom after adding to the cart
+let toastTimer;
+function toast(text, withCart) {
+  const t = $("toast");
+  t.innerHTML = esc(text) + (withCart ? ' <button type="button">View cart</button>' : "");
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 3500);
+}
+$("toast").addEventListener("click", e => { if (e.target.closest("button")) { $("toast").hidden = true; openCart(); } });
+renderCartCount();
 
 /* ---------- 6. Full view (big photo with zoom, for everyone who needs a closer look) ---------- */
 const viewer = $("viewer"), stage = $("v-stage"), vImg = $("v-img");
