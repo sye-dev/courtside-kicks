@@ -1,4 +1,4 @@
-# Courtside Kicks — catalog website
+# Courtside Kicks: catalog website
 
 **Live:** https://courtside-kicks.vercel.app · **Admin:** https://courtside-kicks.vercel.app/admin
 
@@ -8,7 +8,7 @@ then tap "Order on Messenger" with the message already written.
 ## Folders
 ```
 index.html          the shop page (sections, in order)
-admin.html          ★ the owner's admin page: add shoes, stock, drag-and-drop photos
+admin.html          the owner's admin page: add shoes, stock, drag-and-drop photos
 css/styles.css      the design (colors and fonts at the top)
 js/config.js        settings: store name, Messenger page, database keys, starting content
 js/app.js           the shop logic (reads shoes, photos and store info from Supabase)
